@@ -1,0 +1,184 @@
+/*
+ * Estilos de Batalla Naval: tema "radar militar".
+ * Fondo negro, verde fosforescente y letra tipo consola (monoespaciada).
+ */
+
+.root {
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 13px;
+    -radar-green: #39ff14;
+    -radar-dim: #1f8f0b;
+}
+
+.welcome-root, .game-root {
+    -fx-background-color: #000000;
+}
+
+/* ---------- Textos ---------- */
+
+.title {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -radar-green;
+    -fx-effect: dropshadow(gaussian, rgba(57, 255, 20, 0.55), 8, 0, 0, 0);
+}
+
+.game-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -radar-green;
+    -fx-effect: dropshadow(gaussian, rgba(57, 255, 20, 0.55), 6, 0, 0, 0);
+}
+
+.subtitle, .card-text, .hint, .coordinate, .placeholder, .palette-label, .score, .player-label {
+    -fx-text-fill: #9dff8a;
+}
+
+.card-title, .panel-title, .board-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -radar-green;
+}
+
+.coordinate {
+    -fx-font-weight: bold;
+}
+
+.message {
+    -fx-text-fill: #ffd60a;
+}
+
+.placeholder {
+    -fx-font-size: 14px;
+    -fx-text-alignment: center;
+    -fx-max-width: 280;
+}
+
+.status {
+    -fx-background-color: #021a08;
+    -fx-border-color: -radar-dim;
+    -fx-border-width: 1;
+    -fx-padding: 8 12;
+    -fx-text-fill: -radar-green;
+    -fx-font-size: 14px;
+}
+
+/* ---------- Paneles ---------- */
+
+.card, .side-panel {
+    -fx-background-color: #010a03;
+    -fx-border-color: -radar-dim;
+    -fx-border-width: 1;
+    -fx-padding: 14;
+}
+
+.card {
+    -fx-min-width: 340;
+}
+
+.palette-item {
+    -fx-background-color: #021a08;
+    -fx-border-color: #0f4d24;
+    -fx-padding: 6 8;
+    -fx-cursor: open-hand;
+}
+
+.palette-item:hover {
+    -fx-border-color: -radar-green;
+}
+
+/* ---------- Botones ---------- */
+
+.primary-button, .secondary-button, .ghost-button {
+    -fx-background-color: #000000;
+    -fx-background-radius: 0;
+    -fx-border-color: -radar-green;
+    -fx-border-width: 1;
+    -fx-text-fill: -radar-green;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+}
+
+.primary-button, .secondary-button {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-padding: 8 14;
+}
+
+.primary-button:hover, .secondary-button:hover, .ghost-button:hover, .ghost-button:selected {
+    -fx-background-color: -radar-green;
+    -fx-text-fill: #000000;
+}
+
+.primary-button:disabled {
+    -fx-opacity: 0.35;
+}
+
+/* ---------- Campo de texto ---------- */
+
+.text-field {
+    -fx-background-color: #000000;
+    -fx-background-radius: 0;
+    -fx-border-color: -radar-dim;
+    -fx-text-fill: -radar-green;
+    -fx-prompt-text-fill: #1f8f0b;
+    -fx-highlight-fill: -radar-green;
+    -fx-highlight-text-fill: #000000;
+}
+
+.text-field:focused {
+    -fx-border-color: -radar-green;
+}
+
+/* ---------- Historial ---------- */
+
+.list-view {
+    -fx-background-color: #000000;
+    -fx-border-color: -radar-dim;
+}
+
+.list-cell {
+    -fx-background-color: #000000;
+    -fx-text-fill: #9dff8a;
+}
+
+.list-cell:filled:selected {
+    -fx-background-color: #0b3d1a;
+}
+
+.separator .line {
+    -fx-border-color: -radar-dim;
+}
+
+.scroll-bar {
+    -fx-background-color: #000000;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #0f4d24;
+}
+
+/* ---------- Ventana "Cómo se juega" ---------- */
+
+.help-scroll, .help-scroll > .viewport {
+    -fx-background-color: #010a03;
+    -fx-background: #010a03;
+}
+
+.help-scroll {
+    -fx-border-color: -radar-dim;
+}
+
+.help-text {
+    -fx-text-fill: #9dff8a;
+    -fx-font-size: 13px;
+}
+
+.help-icon {
+    -fx-background-color: #020d05;
+    -fx-border-color: #1f8f0b;
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-max-width: 40;
+    -fx-max-height: 40;
+}
