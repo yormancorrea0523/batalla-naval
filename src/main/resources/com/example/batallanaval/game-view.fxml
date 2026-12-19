@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.batallanaval.controller.GameController"
+            styleClass="game-root">
+    <padding>
+        <Insets top="16" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <top>
+        <VBox spacing="8">
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <Label text="&gt; BATALLA NAVAL_" styleClass="game-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="playerLabel" styleClass="player-label"/>
+                <Button text="? Cómo se juega" onAction="#onShowHelp" styleClass="ghost-button"/>
+                <Button text="Menú principal" onAction="#onBackToMenu" styleClass="ghost-button"/>
+            </HBox>
+            <Label fx:id="statusLabel" styleClass="status" maxWidth="Infinity" wrapText="true"/>
+            <BorderPane.margin>
+                <Insets bottom="12"/>
+            </BorderPane.margin>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="28" alignment="TOP_CENTER">
+            <VBox spacing="6" alignment="TOP_CENTER">
+                <Label text="Tu territorio (tablero de posición)" styleClass="board-title"/>
+                <StackPane fx:id="playerBoardHolder"/>
+            </VBox>
+            <VBox spacing="6" alignment="TOP_CENTER">
+                <Label fx:id="enemyTitleLabel" text="Territorio enemigo" styleClass="board-title"/>
+                <StackPane fx:id="enemyBoardHolder">
+                    <Label fx:id="enemyPlaceholder" styleClass="placeholder" wrapText="true"
+                           text="El tablero principal aparecerá cuando comience la batalla."/>
+                </StackPane>
+            </VBox>
+        </HBox>
+    </center>
+
+    <right>
+        <StackPane prefWidth="320" minWidth="320">
+            <BorderPane.margin>
+                <Insets left="24"/>
+            </BorderPane.margin>
+
+            <VBox fx:id="placementPanel" spacing="10" styleClass="side-panel">
+                <Label text="1. Coloca tu flota" styleClass="panel-title"/>
+                <Label styleClass="hint" wrapText="true"
+                       text="Arrastra cada barco al tablero. Clic sobre un barco colocado: girarlo. Clic derecho: quitarlo."/>
+                <VBox fx:id="shipPalette" spacing="8"/>
+                <Label fx:id="orientationLabel" styleClass="hint"/>
+                <HBox spacing="8">
+                    <Button text="Rotar" onAction="#onRotate" styleClass="ghost-button" minWidth="-Infinity"/>
+                    <Button text="Al azar" onAction="#onRandomFleet" styleClass="ghost-button" minWidth="-Infinity"/>
+                    <Button text="Limpiar" onAction="#onClearFleet" styleClass="ghost-button" minWidth="-Infinity"/>
+                </HBox>
+                <ToggleButton fx:id="revealEnemyToggle" text="Ver flota enemiga (profesor)"
+                              onAction="#onToggleReveal" maxWidth="Infinity" styleClass="ghost-button"/>
+                <Button fx:id="startButton" text="¡Comenzar batalla!" onAction="#onStartBattle"
+                        maxWidth="Infinity" styleClass="primary-button"/>
+            </VBox>
+
+            <VBox fx:id="battlePanel" spacing="10" styleClass="side-panel">
+                <Label text="Marcador" styleClass="panel-title"/>
+                <Label fx:id="scoreLabel" styleClass="score" minHeight="-Infinity"/>
+                <Label text="Historial de disparos" styleClass="panel-title"/>
+                <ListView fx:id="historyList" VBox.vgrow="ALWAYS" prefHeight="220" prefWidth="260" minHeight="120"/>
+                <Label styleClass="hint" minHeight="-Infinity" text="X = agua&#10;Explosión = tocado&#10;Llamas = hundido"/>
+            </VBox>
+        </StackPane>
+    </right>
+</BorderPane>
