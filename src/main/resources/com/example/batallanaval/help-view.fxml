@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.batallanaval.controller.HelpController"
+      styleClass="welcome-root" spacing="12" prefWidth="560" prefHeight="600">
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+
+    <Label text="&gt; CÓMO SE JUEGA_" styleClass="game-title"/>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="help-scroll">
+        <VBox spacing="14" styleClass="help-content">
+            <padding>
+                <Insets top="12" right="14" bottom="12" left="14"/>
+            </padding>
+
+            <Label text="1. Objetivo" styleClass="panel-title"/>
+            <Label wrapText="true" styleClass="help-text"
+                   text="Hundir los 10 barcos de la máquina antes de que ella hunda los tuyos."/>
+
+            <Label text="2. Tu flota" styleClass="panel-title"/>
+            <Label wrapText="true" styleClass="help-text"
+                   text="• 1 portaaviones de 4 casillas&#10;• 2 submarinos de 3 casillas&#10;• 3 destructores de 2 casillas&#10;• 4 fragatas de 1 casilla"/>
+
+            <Label text="3. Coloca tus barcos" styleClass="panel-title"/>
+            <Label wrapText="true" styleClass="help-text"
+                   text="• Arrastra cada barco desde el panel derecho hasta tu tablero.&#10;• Verde = cabe ahí. Rojo = no cabe (se sale o se cruza con otro barco).&#10;• Tecla R o botón Rotar: cambia entre horizontal y vertical.&#10;• Clic sobre un barco colocado: lo gira. Clic derecho: lo quita.&#10;• Al azar: coloca toda la flota sola. Limpiar: quita todos los barcos.&#10;• Cuando estén los 10, pulsa ¡Comenzar batalla!. Desde ahí ya no se pueden mover."/>
+
+            <Label text="4. Dispara" styleClass="panel-title"/>
+            <Label wrapText="true" styleClass="help-text"
+                   text="Haz clic en una casilla del tablero enemigo (el de la derecha). Las columnas son letras (A-J) y las filas números (1-10)."/>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <StackPane fx:id="missIcon" styleClass="help-icon"/>
+                <Label wrapText="true" styleClass="help-text" HBox.hgrow="ALWAYS"
+                       text="AGUA: no había barco. El turno pasa a la máquina."/>
+            </HBox>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <StackPane fx:id="hitIcon" styleClass="help-icon"/>
+                <Label wrapText="true" styleClass="help-text" HBox.hgrow="ALWAYS"
+                       text="TOCADO: le diste a una parte de un barco. Vuelves a disparar."/>
+            </HBox>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <StackPane fx:id="sunkIcon" styleClass="help-icon"/>
+                <Label wrapText="true" styleClass="help-text" HBox.hgrow="ALWAYS"
+                       text="HUNDIDO: el barco quedó destruido y se ve completo. Vuelves a disparar."/>
+            </HBox>
+
+            <Label text="5. Turno de la máquina" styleClass="panel-title"/>
+            <Label wrapText="true" styleClass="help-text"
+                   text="La máquina dispara al azar en tu tablero con las mismas reglas: si acierta, sigue disparando. Sus disparos aparecen en tu tablero y en el historial."/>
+
+            <Label text="6. Guardado" styleClass="panel-title"/>
+            <Label wrapText="true" styleClass="help-text"
+                   text="La partida se guarda sola después de cada disparo. Si cierras el juego, al volver puedes elegir Continuar partida o empezar una nueva."/>
+        </VBox>
+    </ScrollPane>
+
+    <Button text="Entendido" onAction="#onClose" styleClass="primary-button" maxWidth="Infinity"/>
+</VBox>
